@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Context-Free Grammar (CFG) Language</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-title" href="#beranda">Context-Free Grammar</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#what">What</a><a href="#why">Why</a><a href="#how">How</a>
+      <a href="#mesin-logic">Mesin Logic</a><a href="#examples">Examples</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="beranda">
+<article>
+  <header class="article-header">
+    <p class="category">Teori Bahasa Formal dan Automata</p>
+    <h1>Context-Free Grammar (CFG) Language</h1>
+    <p class="lead">Mengenal tata bahasa formal yang digunakan untuk membentuk dan menjelaskan struktur bahasa, termasuk struktur ekspresi dalam bahasa pemrograman.</p>
+    <div class="article-meta">Materi Pembelajaran</div>
+  </header>
+
+  <section id="what">
+    <h2>1. What — Apa Itu Context-Free Grammar?</h2>
+    <p><strong>Context-Free Grammar (CFG)</strong> atau tata bahasa bebas konteks adalah sistem aturan formal untuk membentuk kumpulan string atau kalimat dalam suatu bahasa. CFG menjelaskan bagaimana simbol-simbol dapat disusun berdasarkan aturan produksi.</p>
+    <p>Sebuah CFG biasanya ditulis sebagai empat komponen, yaitu <strong>G = (V, Σ, P, S)</strong>.</p>
+    <ul>
+      <li><strong>V (Variabel/Nonterminal):</strong> simbol yang masih dapat dikembangkan menggunakan aturan produksi.</li>
+      <li><strong>Σ (Terminal):</strong> simbol akhir yang muncul dalam string bahasa.</li>
+      <li><strong>P (Production Rules):</strong> aturan untuk mengganti satu nonterminal dengan rangkaian terminal dan/atau nonterminal.</li>
+      <li><strong>S (Start Symbol):</strong> simbol awal untuk memulai proses pembentukan string.</li>
+    </ul>
+    <div class="note"><strong>Intinya:</strong> CFG adalah kumpulan aturan yang menjelaskan struktur string yang dianggap benar dalam suatu bahasa.</div>
+  </section>
+
+  <section id="why">
+    <h2>2. Why — Mengapa CFG Diperlukan?</h2>
+    <p>CFG diperlukan karena bahasa, khususnya bahasa pemrograman, memiliki aturan struktur yang harus diikuti. Program tidak cukup hanya berisi kumpulan kata atau simbol; susunannya juga harus sesuai dengan tata bahasa.</p>
+    <ul>
+      <li><strong>Menjelaskan struktur:</strong> CFG dapat menggambarkan bagaimana bagian-bagian bahasa disusun.</li>
+      <li><strong>Mendukung parser:</strong> aturan CFG dapat digunakan sebagai dasar untuk memeriksa struktur sintaks suatu input.</li>
+      <li><strong>Membantu desain bahasa pemrograman:</strong> tata bahasa membantu mendefinisikan bentuk ekspresi, pernyataan, dan blok kode.</li>
+      <li><strong>Mendeteksi kesalahan sintaks:</strong> struktur yang tidak sesuai aturan dapat ditandai sebagai kesalahan sintaks.</li>
+    </ul>
+    <p>Contohnya, dalam bahasa pemrograman, ekspresi seperti <strong>(a + b) × c</strong> memiliki susunan yang dapat dijelaskan melalui aturan tata bahasa.</p>
+  </section>
+
+  <section id="how">
+    <h2>3. How — Bagaimana CFG Bekerja?</h2>
+    <p>CFG bekerja dengan menerapkan aturan produksi secara bertahap, dimulai dari simbol awal hingga menghasilkan rangkaian terminal. Proses ini disebut <em>derivation</em> atau penurunan.</p>
+    <p>Misalnya, diberikan CFG sederhana berikut:</p>
+    <div class="code-example">S → aSb
+S → ab</div>
+    <p>Simbol <strong>S</strong> merupakan nonterminal sekaligus simbol awal, sedangkan <strong>a</strong> dan <strong>b</strong> adalah terminal.</p>
+    <p>Untuk membentuk string <strong>aabb</strong>, proses penurunannya adalah:</p>
+    <div class="code-example">S
+⇒ aSb
+⇒ a(ab)b
+⇒ aabb</div>
+    <p>Aturan pertama mengembangkan S menjadi aSb. Selanjutnya, S yang tersisa diganti menggunakan aturan kedua, yaitu menjadi ab. Hasil akhirnya adalah string aabb yang seluruhnya terdiri dari simbol terminal.</p>
+    <p>Dengan cara yang sama, CFG dapat menghasilkan banyak string lain selama string tersebut mengikuti aturan produksinya.</p>
+  </section>
+
+  <section id="mesin-logic">
+    <h2>4. Mesin Logic — Pengertian dan Cara Kerja</h2>
+    <p>Dalam konteks materi ini, istilah <strong>Mesin Logic</strong> dijelaskan sebagai gambaran sistem yang memproses masukan berdasarkan aturan logika atau aturan yang telah ditentukan. Sistem menerima input, memeriksa aturan, lalu menghasilkan keputusan atau keluaran.</p>
+    <p>Hubungannya dengan CFG dapat dipahami melalui proses pemeriksaan sintaks. Sebuah parser menerima rangkaian simbol sebagai input, kemudian memeriksa apakah susunannya sesuai dengan aturan grammar.</p>
+    <h3>Bagaimana prosesnya?</h3>
+    <ol>
+      <li>Input berupa rangkaian simbol diberikan kepada sistem.</li>
+      <li>Sistem membaca simbol dan mencocokkannya dengan aturan grammar.</li>
+      <li>Sistem memeriksa apakah rangkaian simbol dapat dibentuk dari simbol awal melalui aturan produksi.</li>
+      <li>Jika strukturnya sesuai, input dinyatakan valid menurut grammar. Jika tidak, input ditandai tidak sesuai.</li>
+    </ol>
+    <div class="note warning"><strong>Catatan istilah:</strong> "Mesin Logic" dipertahankan sesuai catatan di papan tulis. Istilah ini bukan nama baku untuk satu jenis automata tertentu dalam teori bahasa formal. Penjelasan di bagian ini menggunakan pengertian umum sistem logika dan pemeriksaan grammar, bukan menyamakannya dengan PDA atau mesin tertentu.</div>
+  </section>
+
+  <section id="examples">
+    <h2>5. Examples — Contoh CFG</h2>
+    <p>Berikut contoh grammar sederhana untuk membentuk string yang memiliki jumlah huruf <strong>a</strong> dan <strong>b</strong> yang sama, dengan semua huruf a berada sebelum huruf b.</p>
+    <div class="code-example">S → aSb
+S → ε</div>
+    <p>Simbol ε berarti string kosong. Contoh proses penurunan untuk membentuk <strong>aaabbb</strong>:</p>
+    <div class="code-example">S
+⇒ aSb
+⇒ aaSbb
+⇒ aaaSbbb
+⇒ aaabbb</div>
+    <p>Contoh string yang dapat dihasilkan antara lain:</p>
+    <ul>
+      <li>ε (string kosong)</li><li>ab</li><li>aabb</li><li>aaabbb</li>
+    </ul>
+    <p>Contoh ini menunjukkan bagaimana aturan produksi CFG dapat membentuk pola string secara teratur.</p>
+  </section>
+
+  <section class="conclusion">
+    <h2>Kesimpulan</h2>
+    <p>Context-Free Grammar merupakan tata bahasa formal yang digunakan untuk menjelaskan struktur suatu bahasa melalui aturan produksi. CFG penting dalam teori bahasa formal dan pengembangan bahasa pemrograman karena dapat menjadi dasar pemeriksaan sintaks. Dengan memahami komponen, proses penurunan, dan contohnya, kita dapat melihat bagaimana sebuah string dibentuk berdasarkan aturan yang sistematis.</p>
+  </section>
+
+  <section class="references">
+    <h2>Referensi</h2>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Context-free_grammar" target="_blank" rel="noopener noreferrer">Context-Free Grammar — konsep dan definisi</a></li>
+      <li><a href="https://www.cs.cornell.edu/courses/cs4120/2022sp/notes/" target="_blank" rel="noopener noreferrer">Cornell University — Compiler Construction Notes</a></li>
+      <li><a href="https://www.geeksforgeeks.org/theory-of-computation/introduction-of-context-free-grammar/" target="_blank" rel="noopener noreferrer">GeeksforGeeks — Introduction to Context-Free Grammar</a></li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left"><strong>Universitas Hasanuddin</strong><strong>Departemen Teknik Informatika</strong></div>
+    <span>Teori Bahasa dan Automata</span>
+  </div>
+</footer>
+</body>
+</html>
